@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taylor · ICF 教练实践 · 一对一成长对话</title>
+<meta name="description" content="Taylor 的 ICF 教练实践主页：首次公益对话预约、教练议题参考、教练认证进度，附个人履历速览。议题聚焦亲子关系、职场适应与择业困惑。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%236E7A5B'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' fill='%23FBF8F1' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3EEE3;
+    --paper:#FBF8F1;
+    --ink:#2C2822;
+    --muted:#6F6659;
+    --faint:#9A907F;
+    --line:#DCD2BF;
+    --accent:#8A5638;
+    --accent-soft:#EAD9C9;
+    --sage:#6E7A5B;
+    --sage-soft:#E3E7D8;
+    --serif:"Noto Serif SC", Georgia, "Songti SC", serif;
+    --sans:"Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:400;
+    line-height:1.8;
+    font-size:16.5px;
+    -webkit-font-smoothing:antialiased;
+    overflow-wrap:break-word;
+    word-break:break-word;
+  }
+  .wrap{max-width:840px;width:100%;margin:0 auto;padding:0 28px 80px}
+  .hero-grid > *,.vs-grid > *,.booking-grid > *,.q-list li > *{min-width:0}
+
+  /* ===== Nav ===== */
+  nav{
+    position:sticky;top:0;z-index:20;
+    background:rgba(243,238,227,.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{max-width:840px;margin:0 auto;padding:14px 28px;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}
+  .nav-brand{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.02em;margin-right:auto}
+  .nav-brand span{color:var(--sage)}
+  nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:2px 2px}
+  nav a:hover{color:var(--accent)}
+
+  /* ===== Hero ===== */
+  header.hero{padding:76px 0 44px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1fr 156px;gap:44px;align-items:center}
+  .avatar{
+    width:156px;height:156px;border-radius:50%;
+    background:var(--paper);border:1px solid var(--line);
+    overflow:hidden;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block}
+  .hero h1{font-family:var(--serif);font-size:52px;font-weight:700;letter-spacing:.01em;line-height:1.2}
+  .hero .role{font-family:var(--serif);font-size:20px;color:var(--sage);margin-top:12px;font-weight:500}
+  .hero .role-en{font-size:12.5px;color:var(--faint);margin-top:6px;letter-spacing:.02em;line-height:1.6}
+  .hero .status{margin-top:22px;font-size:15px;color:var(--muted);border-left:2px solid var(--sage-soft);padding-left:14px}
+  .hero .status p+p{margin-top:8px}
+  .cta-row{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-block;text-decoration:none;font-size:14px;padding:9px 20px;
+    border:1px solid var(--ink);color:var(--ink);border-radius:2px;
+  }
+  .btn.primary{background:var(--sage);border-color:var(--sage);color:var(--paper)}
+  .btn:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+
+  /* ===== Sections ===== */
+  section{padding:40px 0 8px}
+  .sec-title{font-family:var(--serif);font-size:26px;font-weight:600;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:22px}
+  .sec-title .en{font-family:var(--sans);font-size:12px;color:var(--faint);font-weight:300;margin-left:10px;letter-spacing:.06em}
+  p.lead{margin-bottom:14px;font-size:15.5px;color:var(--muted)}
+  .muted{color:var(--muted)}
+  .placeholder{color:var(--faint);font-size:12.5px}
+
+  /* ===== What is coaching ===== */
+  .vs-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:18px 0 22px}
+  .vs-card{background:var(--paper);border:1px solid var(--line);padding:18px 20px;border-radius:3px}
+  .vs-card h3{font-family:var(--serif);font-size:16px;margin-bottom:8px}
+  .vs-card.coach{border-color:var(--sage);background:var(--sage-soft)}
+  .vs-card p{font-size:13.5px;color:var(--muted)}
+  .signals{list-style:none}
+  .signals li{padding:8px 0 8px 18px;position:relative;border-bottom:1px dashed var(--line);font-size:14.5px;color:var(--muted)}
+  .signals li::before{content:"";position:absolute;left:0;top:16px;width:6px;height:6px;border-radius:50%;background:var(--sage-soft)}
+  .signals li:last-child{border-bottom:none}
+  .note{font-size:13px;color:var(--faint);margin-top:16px}
+
+  /* ===== Story ===== */
+  .story-list{list-style:none}
+  .story-list li{padding:14px 0;border-bottom:1px dashed var(--line)}
+  .story-list li:last-child{border-bottom:none}
+  .story-list h3{font-size:15.5px;font-weight:500;font-family:var(--serif)}
+  .story-list p{font-size:14.5px;color:var(--muted);margin-top:4px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{font-size:13px;color:var(--muted);background:var(--paper);border:1px solid var(--line);padding:5px 13px;border-radius:999px}
+
+  /* ===== Booking ===== */
+  .booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+  .bk-card{background:var(--paper);border:1px solid var(--line);padding:20px 22px;border-radius:3px}
+  .bk-card h3{font-family:var(--serif);font-size:17.5px;margin-bottom:8px}
+  .bk-card .mode{color:var(--sage);font-size:13.5px;font-weight:500}
+  .bk-card ul{margin:10px 0 0 18px;font-size:14px;color:var(--muted)}
+  .topic-title{font-size:14.5px;font-weight:500;margin:20px 0 4px}
+  .q-list{list-style:none;margin-top:8px}
+  .q-list li{padding:9px 0 9px 20px;position:relative;font-size:14.5px;color:var(--muted);border-bottom:1px dashed var(--line)}
+  .q-list li::before{content:"→";position:absolute;left:2px;color:var(--sage);font-size:13px}
+  .q-list li:last-child{border-bottom:none}
+
+  /* ===== Contact ===== */
+  .contact-list{list-style:none}
+  .contact-list li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .contact-list li:last-child{border-bottom:none}
+  .contact-list svg{width:18px;height:18px;stroke:var(--sage);fill:none;stroke-width:1.5;margin-top:4px}
+  .contact-list .c-label{font-size:14.5px;font-weight:500}
+  .contact-list .c-value{font-size:14px;color:var(--muted)}
+  .contact-list a{color:var(--sage);text-decoration:none}
+  .contact-list a:hover{text-decoration:underline}
+  .contact-qrs{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+  .contact-qr{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px;width:138px;text-align:center}
+  .contact-qr img{width:100%;height:auto;border-radius:3px;display:block}
+  .contact-qr .qr-caption{font-size:11.5px;color:var(--faint);margin-top:6px;line-height:1.5}
+
+  /* ===== Background (compact, footer-position) ===== */
+  .bg-list{list-style:none}
+  .bg-list li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:8px 0;font-size:14px;color:var(--muted);border-bottom:1px dashed var(--line)}
+  .bg-list li:last-child{border-bottom:none}
+  .bg-time{font-size:13px;color:var(--faint);padding-top:2px}
+  .bg-summary{font-size:13.5px;color:var(--faint);margin-top:14px}
+
+  footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+
+  /* ===== Responsive ===== */
+  @media (max-width:720px){
+    .wrap{padding:0 20px 64px}
+    .hero-grid{grid-template-columns:1fr;gap:22px}
+    .avatar{width:120px;height:120px}
+    .hero h1{font-size:38px}
+    .vs-grid{grid-template-columns:1fr}
+    .booking-grid{grid-template-columns:1fr}
+    .bg-list li{grid-template-columns:1fr;gap:2px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-brand">Taylor <span>· 教练对话</span></span>
+    <a href="#what">什么是教练</a>
+    <a href="#story">我的实践</a>
+    <a href="#booking">预约对话</a>
+    <a href="#background">履历速览</a>
+    <a href="#contact">联系</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ===== Hero ===== -->
+  <header class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <h1>Taylor</h1>
+        <div class="role">ICF 教练实践中 · 一对一成长对话</div>
+        <div class="role-en">ICF Coach in Practice · 1-on-1 Developmental Conversation</div>
+        <div class="status">
+          <p>用倾听与提问陪你理清卡点、看见选项，面向下一步行动；议题聚焦亲子关系、职场适应与择业困惑。</p>
+          <p>ICF Level 2 课程已完成，实践小时积累中（目标累计 100 小时）；RYT200 进修中。</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn primary" href="#booking">预约首次公益对话</a>
+          <a class="btn" href="#what">先了解什么是教练</a>
+        </div>
+      </div>
+      <div class="avatar">
+        <img src="assets/avatar.jpg" alt="Taylor 照片">
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== What is coaching ===== -->
+  <section id="what">
+    <h2 class="sec-title">什么是 ICF 人生教练<span class="en">What Is Coaching</span></h2>
+    <p class="lead">教练本质上是一种一对一的对话：由你选择话题，教练通过积极倾听、有效反馈与有力提问，帮你更好地思考，激发你自身找到解决方案并采取行动。教练不给标准答案，而是陪你面对自己的卡点。</p>
+    <div class="vs-grid">
+      <div class="vs-card">
+        <h3>咨询 / 顾问</h3>
+        <p>适合你期待对方梳理信息、直接给出答案与方案的时候。</p>
+      </div>
+      <div class="vs-card">
+        <h3>心理治疗</h3>
+        <p>偏重过去经验与情绪创伤的处理；状态较低落或需要医疗支持时，优先考虑专业治疗资源。</p>
+      </div>
+      <div class="vs-card coach">
+        <h3>人生教练</h3>
+        <p>面向当下与未来：在你想成长、想突破卡点、理清方向时，陪你自己找到答案。</p>
+      </div>
+    </div>
+    <div class="topic-title muted" style="font-size:14.5px;font-weight:500;margin-bottom:4px">这些状态可以来聊一聊</div>
+    <ul class="signals">
+      <li>道理都懂却难以行动，想找到真正卡住自己的点</li>
+      <li>站在选择与转折路口，需要被倾听、被提问，而不是被给建议</li>
+      <li>想提升日常状态与能量，活得更清醒、更自主一些</li>
+    </ul>
+    <p class="note">保密原则：教练与被教练对象是伙伴关系，对话内容遵从保密原则，可以安全、自由地表达。</p>
+  </section>
+
+  <!-- ===== My practice ===== -->
+  <section id="story">
+    <h2 class="sec-title">我的教练实践<span class="en">My Practice</span></h2>
+    <ul class="story-list">
+      <li>
+        <h3>课程与进度</h3>
+        <p>ICF Level 2 课程已完成；沿 PCC 认证路径积累教练实践小时，目标累计 100 小时；RYT200 瑜伽师资课程进修中。</p>
+      </li>
+      <li>
+        <h3>练习底色</h3>
+        <p>瑜伽 5 年、普拉提 2 年；长期身心练习带来稳定的节奏与倾听的习惯，让对话更在场、不评判。</p>
+      </li>
+      <li>
+        <h3>职业积累</h3>
+        <p>近 7 年互联网运营与治理经历：做过跨境商家 Mentor，也带过 13 人运营团队，习惯在日常带教与协作中用对话帮人理清问题；教练实践是这份经验的系统化延伸。</p>
+      </li>
+    </ul>
+    <div class="tags">
+      <span class="tag">亲子关系</span>
+      <span class="tag">职场适应</span>
+      <span class="tag">择业困惑</span>
+    </div>
+  </section>
+
+  <!-- ===== Booking ===== -->
+  <section id="booking">
+    <h2 class="sec-title">预约对话<span class="en">Book a Conversation</span></h2>
+    <p class="lead">首次公益对话面向新朋友开放；长期陪伴按需在首次对话后经微信确认安排，不预设长约。</p>
+    <div class="booking-grid">
+      <div class="bk-card">
+        <h3>首次公益对话</h3>
+        <div class="mode">30 分钟 · 线上视频 · 公益性质</div>
+        <ul>
+          <li>一次聚焦议题的教练式倾听与梳理，适合先体验对话方式</li>
+          <li>提前想清楚"我的话题是什么、这次对话期望什么"，效果会更好</li>
+        </ul>
+      </div>
+      <div class="bk-card">
+        <h3>长期成长对话</h3>
+        <div class="mode">持续陪伴 · 安排通过微信沟通确认</div>
+        <ul>
+          <li>围绕同一议题，持续跟进觉察与行动</li>
+          <li>在首次公益对话后再判断是否继续；具体节奏经微信沟通确认</li>
+        </ul>
+      </div>
+    </div>
+    <div class="topic-title">参考话题</div>
+    <ul class="q-list">
+      <li>职业走到十字路口，面对不确定的方向，不知道怎么选</li>
+      <li>职场沟通有卡点：向上表达有顾虑、跨部门协作费劲</li>
+      <li>工作与家庭难以平衡，精力和情绪被拉扯</li>
+      <li>亲子关系中的沟通、情绪与边界感</li>
+      <li>对现状隐隐不满，想要改变却还看不清抓手</li>
+    </ul>
+    <p class="note">对话为成长支持性质，不构成心理咨询或医疗建议；利用业余时间开展，与本职工作无关。</p>
+  </section>
+
+  <!-- ===== Background (compact) ===== -->
+  <section id="background">
+    <h2 class="sec-title">履历速览<span class="en">Background</span></h2>
+    <ul class="bg-list">
+      <li><span class="bg-time">2018.06 – 2020.03</span><span>亚马逊 · 跨境商家支持 / Mentor（1.5 年）</span></li>
+      <li><span class="bg-time">2020.04 – 2021.01</span><span>字节跳动 · 教育行业用户运营（约 9 个月）</span></li>
+      <li><span class="bg-time">2021.01 – 2022.01</span><span>字节跳动 · 教育用户运营 Leader（1 年 · 13 人团队）</span></li>
+      <li><span class="bg-time">2022.02 – 2024.02</span><span>海外电商治理 · 商品方向（2 年）</span></li>
+      <li><span class="bg-time">2024.03 – 2025.09</span><span>海外电商治理 · 商家方向（1.5 年）</span></li>
+      <li><span class="bg-time">2025.10 – 至今</span><span>海外电商治理 · 内容方向</span></li>
+    </ul>
+    <p class="bg-summary">治理侧主要成果：商家验证平均处理时长由 120 秒降至 58 秒，年度人力成本优化达百万级量级；通过 prompt 与 workflow 策略沉淀，覆盖约 95% 的 AI 审核工单。</p>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section id="contact">
+    <h2 class="sec-title">联系与预约渠道<span class="en">Contact</span></h2>
+    <ul class="contact-list">
+      <li>
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <div>
+          <div class="c-label">微信 · 微信号 AikkG99</div>
+          <div class="c-value">公益对话预约与长期成长沟通；搜索微信号添加，备注"教练对话"便于确认时段，或直接扫码：</div>
+          <div class="contact-qrs">
+            <div class="contact-qr">
+              <img src="assets/wechat-qr.png" alt="微信二维码">
+              <div class="qr-caption">扫码添加微信 · Taylor</div>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 7l8 6 8-6"/></svg>
+        <div>
+          <div class="c-label">邮箱</div>
+          <div class="c-value"><a href="mailto:467728532@qq.com">467728532@qq.com</a>　可先说明议题与方便时段，回复确认安排。</div>
+        </div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        <div>
+          <div class="c-label">飞书预约表单 <span class="placeholder">（表单链接待补充，暂留空）</span></div>
+          <div class="c-value">表单上线前以微信预约为准；提交议题与方便时段后回复确认。</div>
+        </div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+        <div>
+          <div class="c-label">小红书 · 清平调</div>
+          <div class="c-value">小红书号 999539798；练习记录与日常思考分享，扫码关注：</div>
+          <div class="contact-qrs">
+            <div class="contact-qr">
+              <img src="assets/xhs-qr.png" alt="小红书二维码">
+              <div class="qr-caption">扫码关注小红书 · 清平调</div>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>© <span id="year"></span> Taylor · ICF 教练实践与个人成长记录。页面内容为个人观点，与任职机构无关；教练对话为业余公益实践，对话内容遵从保密原则。</p>
+  </footer>
+
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
